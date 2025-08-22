@@ -10,40 +10,34 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const works = [
   {
-    name: "Aurora Vision",
-    slug: "aurora-vision",
-    img: "https://images.unsplash.com/photo-1510987836583-e3fb9586c7b3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    category: "UI/UX Design",
-    year: "2024"
+    name: "VisuaLab Studio",
+    link: "https://www.visualab.studio/",
+    img: "https://res.cloudinary.com/dh0ukztip/image/upload/v1755859761/Studio_kzketm.png",
+    category: "UI/UX Designing",
+    year: "2025"
   },
   {
-    name: "Nebula Studio",
-    slug: "nebula-studio",
-    img: "https://images.unsplash.com/photo-1518343265568-51eec52d40da?q=80&w=1112&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    category: "Web Development",
-    year: "2024"
-  },
-  {
-    name: "Eclipse Design",
-    slug: "eclipse-design",
-    img: "https://images.unsplash.com/photo-1477346611705-65d1883cee1e?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    name: "Mundy Express",
+    link: "https://visualab-tutedude.vercel.app/",
+    img: "https://res.cloudinary.com/dh0ukztip/image/upload/v1755859583/killerbee00471_Aerial_view_of_lush_green_terraced_fields_with_faa38d11-bea4-4369-9f09-c2664e453175_1_dn25y5.png",
     category: "Brand Identity",
-    year: "2023"
+    year: "2025"
   },
   {
-    name: "Zenith Labs",
-    slug: "zenith-labs",
-    img: "https://images.unsplash.com/photo-1494587351196-bbf5f29cff42?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    category: "Mobile App",
-    year: "2023"
+    name: "Bayze.Ai",
+    link: "https://github.com/adi0900/Bayze.Ai",
+    img: "https://res.cloudinary.com/dh0ukztip/image/upload/v1755860067/Rectangle_gkzu8n.png",
+    category: "Ai/ML Project Developed",
+    year: "2024"
   },
   {
-    name: "Lumos Creative",
-    slug: "lumos-creative",
-    img: "https://images.unsplash.com/photo-1501471984908-815b996862f4?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    category: "E-commerce",
-    year: "2023"
+    name: "THE BATMAN'24",
+    link: "https://www.behance.net/gallery/210010611/THE-BATMAN24-Website-Design",
+    img: "https://res.cloudinary.com/dh0ukztip/image/upload/v1755859988/Slide_16_9222_-_10_xcp7gq.png",
+    category: "Website Design",
+    year: "2024"
   },
+  
 ];
 
 
@@ -118,9 +112,6 @@ const Page = () => {
     });
   }, []);
 
-  const handleWorkClick = (slug: string) => {
-    router.push(`/works/${slug}`);
-  };
 
   return (
     <>
@@ -128,7 +119,6 @@ const Page = () => {
         <div
           key={idx}
           className="work-item min-h-screen w-full relative overflow-hidden cursor-pointer group"
-          onClick={() => handleWorkClick(work.slug)}
         >
           <div
             className="work-item-img absolute w-full h-full will-change-[clip-path] group-hover:scale-105 transition-transform duration-700"
@@ -137,7 +127,7 @@ const Page = () => {
             }}
           >
             <img
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover scale-110"
               src={work.img}
               alt={work.name}
             />
@@ -152,12 +142,12 @@ const Page = () => {
               <div className="mt-3 sm:mt-4 opacity-0 max-[1025px]:opacity-100 group-hover:opacity-100 transition-opacity duration-500">
                 <p className="text-white/80 text-sm sm:text-base md:text-lg mb-1 sm:mb-2">{work.category}</p>
                 <p className="text-white/60 text-xs sm:text-sm mb-2 sm:mb-3">{work.year}</p>
-                <div className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 md:px-4 py-1 sm:py-2 bg-white/20 backdrop-blur rounded-full text-white text-xs sm:text-sm">
+                <a href={work.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-3 md:px-4 py-1 sm:py-2 bg-white/20 backdrop-blur rounded-full text-white text-xs sm:text-sm">
                   <span>View Project</span>
                   <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                   </svg>
-                </div>
+                </a>
               </div>
             </div>
           </div>
